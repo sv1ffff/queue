@@ -4,6 +4,7 @@ import Redis from 'ioredis';
 import { PUB_SUB, REDIS_CLIENT } from './tokens';
 import { RedisPubSub } from './redis-pubsub';
 import { RedisLockService } from './redis-lock.service';
+import { RedisLifecycle } from './redis-lifecycle';
 
 @Global()
 @Module({
@@ -25,6 +26,7 @@ import { RedisLockService } from './redis-lock.service';
       },
     },
     RedisLockService,
+    RedisLifecycle,
   ],
   exports: [REDIS_CLIENT, PUB_SUB, RedisLockService],
 })
