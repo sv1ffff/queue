@@ -2,6 +2,14 @@
 
 Realtime appointment booking and walk-in queue for clinics and salons.
 
+## Demo
+
+- **Live site:** https://queue.saiff.cyou
+- **Front desk (reception dashboard):** https://queue.saiff.cyou/reception/
+- **Booking page:** https://queue.saiff.cyou/book/
+- **API health:** https://queue-api-santadisx1-6951s-projects.vercel.app/health
+- **Demo credentials:** `owner@puresmile.clinic` and `reception@puresmile.clinic`, password `QueueDemo123!` (override with `SEED_PASSWORD`).
+
 A patient books a slot on the public site; the front desk sees it appear instantly on the reception board. Walk-ins get a real position in line and a wait estimate computed from how long visits actually take, not from a fixed guess.
 
 - **Booking site** — Puresmile clinic front end: services, dentists, generated availability, booking flow.
@@ -66,7 +74,7 @@ Migrations run automatically when the API container starts. To load demo data (f
 docker compose exec api node dist/prisma/seed.js
 ```
 
-Demo logins after seeding: `owner@puresmile.clinic` and `reception@puresmile.clinic`, password `QueueDemo123!` (override with `SEED_PASSWORD`).
+Seeded demo login details are listed in the Demo section above.
 
 ### Without Docker
 
