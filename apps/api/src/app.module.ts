@@ -19,16 +19,21 @@ import { HealthController } from './health/health.controller';
     GraphQLModule.forRootAsync<ApolloDriverConfig>({
       driver: ApolloDriver,
       inject: [ConfigService],
-      useFactory: () => ({
-        // In-memory schema: serverless filesystems are read-only, and the file
-        // is only a development convenience anyway.
-        autoSchemaFile: true,
-        sortSchema: true,
-        playground: true,
-        introspection: true,
-        subscriptions: process.env.ENABLE_SUBSCRIPTIONS === 'false' ? false : { 'graphql-ws': true },
-        context: ({ req, extra }: any) => ({ req, extra }),
-      }),
+      useFactory: () => {
+        const options: ApolloDriverConfig = {
+          // In-memory schema: serverless filesystems are read-only, and the file
+          // is only a development convenience anyway.
+          autoSchemaFile: true,
+          sortSchema: true,
+          playground: true,
+          introspection: true,
+          context: ({ req, extra }: any) => ({ req, extra }),
+        };
+        if (process.env.ENABLE_SUBSCRIPTIONS !== 'false') {
+          options.subscriptions = { 'graphql-ws': true };
+        }
+        return options;
+      },
     }),
     PrismaModule,
     RedisModule,
