@@ -11,7 +11,7 @@ import {
   QUEUE_SNAPSHOT,
   START_ENTRY,
 } from '@/lib/graphql';
-import { createApolloClient } from '@/lib/apollo';
+import { getApolloClient, setToken } from '@/lib/apollo';
 
 type Snapshot = {
   averageServiceMin: number;
@@ -24,32 +24,33 @@ const time = (value: string) =>
   new Date(value).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
 
 export default function ReceptionBoard() {
-  const [token, setToken] = useState<string | null>(null);
+  const [token, setAuthToken] = useState<string | null>(null);
   const [credentials, setCredentials] = useState({ email: '', password: '' });
   const [error, setError] = useState<string | null>(null);
   const [live, setLive] = useState(false);
 
+  const [mounted, setMounted] = useState(false);
+
   useEffect(() => {
-    setToken(window.localStorage.getItem('queue.token'));
+    setMounted(true);
+    setAuthToken(window.localStorage.getItem('queue.token'));
   }, []);
 
-  const client = useMemo(
-    () =>
-      createApolloClient(() =>
-        typeof window === 'undefined' ? null : window.localStorage.getItem('queue.token'),
-      ),
-    [],
-  );
+  const client = useMemo(() => getApolloClient(), []);
 
   const [login] = useMutation(LOGIN, {
     client,
     onCompleted: (data) => {
-      window.localStorage.setItem('queue.token', data.login.accessToken);
       setToken(data.login.accessToken);
+      setAuthToken(data.login.accessToken);
       setError(null);
     },
     onError: (mutationError) => setError(mutationError.message),
   });
+
+  if (!mounted) {
+    return <p className="text-sm text-[#4b4a45]">Loading the reception board…</p>;
+  }
 
   if (!token) {
     return (

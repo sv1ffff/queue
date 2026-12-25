@@ -5,12 +5,24 @@ import { GraphQLWsLink } from '@apollo/client/link/subscriptions';
 import { getMainDefinition } from '@apollo/client/utilities';
 import { createClient } from 'graphql-ws';
 
-const httpUri = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/graphql';
-const wsUri = httpUri.replace(/^http/, 'ws');
+export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/graphql';
 
-export function createApolloClient(getToken: () => string | null) {
+export const getToken = () =>
+  typeof window === 'undefined' ? null : window.localStorage.getItem('queue.token');
+
+export function setToken(token: string | null) {
+  if (typeof window === 'undefined') return;
+  if (token) window.localStorage.setItem('queue.token', token);
+  else window.localStorage.removeItem('queue.token');
+}
+
+let client: ApolloClient<unknown> | null = null;
+
+export function getApolloClient(): ApolloClient<unknown> {
+  if (client) return client;
+
   const httpLink = new HttpLink({
-    uri: httpUri,
+    uri: API_URL,
     fetch: (input, init) => {
       const token = getToken();
       return fetch(input, {
@@ -22,7 +34,7 @@ export function createApolloClient(getToken: () => string | null) {
 
   const wsLink = new GraphQLWsLink(
     createClient({
-      url: wsUri,
+      url: API_URL.replace(/^http/, 'ws'),
       connectionParams: () => {
         const token = getToken();
         return token ? { Authorization: `Bearer ${token}` } : {};
@@ -40,5 +52,6 @@ export function createApolloClient(getToken: () => string | null) {
     httpLink,
   );
 
-  return new ApolloClient({ link, cache: new InMemoryCache() });
+  client = new ApolloClient({ link, cache: new InMemoryCache() });
+  return client;
 }

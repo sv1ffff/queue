@@ -47,12 +47,15 @@ jobs:
       - name: Apply migrations
         working-directory: apps/api
         run: npx prisma migrate deploy
+      - name: Generate Prisma client
+        working-directory: apps/api
+        run: npx prisma generate
       - name: Build
         working-directory: apps/api
         run: npm run build
       - name: End-to-end tests
         working-directory: apps/api
-        run: node --test --test-concurrency=1 dist/test/*.test.js
+        run: node --test --test-concurrency=1 --test-reporter=spec dist/test/*.test.js
 
   web:
     name: Web build

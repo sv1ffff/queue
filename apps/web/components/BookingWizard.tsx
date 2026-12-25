@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useApolloClient, useMutation, useQuery } from '@apollo/client';
 import { AVAILABLE_SLOTS, BOOK_APPOINTMENT, PROVIDERS, SERVICES } from '@/lib/graphql';
 
@@ -23,6 +23,8 @@ function nextDays(count: number) {
 
 export default function BookingWizard() {
   const client = useApolloClient();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   const [serviceId, setServiceId] = useState<string | null>(null);
   const [providerId, setProviderId] = useState<string | null>(null);
   const [date, setDate] = useState(nextDays(14)[1].iso);
@@ -32,14 +34,14 @@ export default function BookingWizard() {
   const [error, setError] = useState<string | null>(null);
 
   const days = useMemo(() => nextDays(14), []);
-  const { data: servicesData } = useQuery<{ services: Service[] }>(SERVICES);
+  const { data: servicesData } = useQuery<{ services: Service[] }>(SERVICES, { skip: !mounted });
   const { data: providersData } = useQuery<{ providers: Provider[] }>(PROVIDERS, {
     variables: { serviceId },
-    skip: !serviceId,
+    skip: !mounted || !serviceId,
   });
   const { data: slotsData, loading: slotsLoading } = useQuery<{ availableSlots: Slot[] }>(AVAILABLE_SLOTS, {
     variables: { providerId, serviceId, date },
-    skip: !providerId || !serviceId,
+    skip: !mounted || !providerId || !serviceId,
     fetchPolicy: 'cache-and-network',
   });
 
@@ -75,6 +77,10 @@ export default function BookingWizard() {
       await client.refetchQueries({ include: 'active' });
     }
   };
+
+  if (!mounted) {
+    return <div className="card mx-auto max-w-xl p-10 text-sm text-[#4b4a45]">Loading the booking calendar…</div>;
+  }
 
   if (confirmed) {
     return (
