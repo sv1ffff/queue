@@ -4,9 +4,7 @@ const services = [
   {
     name: 'General Dentistry',
     copy: 'Complete care for a healthy smile.',
-    icon: (
-      <path d="M12 3c-3 0-4.5 1.6-6 1.6S3.6 4 3 4.6C2 5.6 2.2 8 2.8 10.4c.7 2.9 1.4 4.6 2.2 6 .7 1.2 1 3 1.6 3 .8 0 1-1.6 1.3-3.6.2-1.4.7-2.2 1.6-2.2s1.4.8 1.6 2.2c.3 2 .5 3.6 1.3 3.6.6 0 .9-1.8 1.6-3 .8-1.4 1.5-3.1 2.2-6 .6-2.4.8-4.8-.2-5.8-.6-.6-1.4-.6-2.9-.6C15 4.6 15 3 12 3Z" />
-    ),
+    icon: <path d="M12 3c-3 0-4.5 1.6-6 1.6S3.6 4 3 4.6C2 5.6 2.2 8 2.8 10.4c.7 2.9 1.4 4.6 2.2 6 .7 1.2 1 3 1.6 3 .8 0 1-1.6 1.3-3.6.2-1.4.7-2.2 1.6-2.2s1.4.8 1.6 2.2c.3 2 .5 3.6 1.3 3.6.6 0 .9-1.8 1.6-3 .8-1.4 1.5-3.1 2.2-6 .6-2.4.8-4.8-.2-5.8-.6-.6-1.4-.6-2.9-.6C15 4.6 15 3 12 3Z" />,
   },
   {
     name: 'Dental Implants',
@@ -44,112 +42,110 @@ const services = [
 ];
 
 const gallery = [
-  { title: 'Reception', tone: 'from-[#1f3a2e] to-[#2d4c3b]' },
-  { title: 'Consultation room', tone: 'from-[#3c5a48] to-[#22392c]' },
-  { title: 'Treatment suite', tone: 'from-[#8a6a3b] to-[#5d4726]' },
-  { title: 'After care', tone: 'from-[#e9dfcd] to-[#cfc0a5]' },
+  { src: '/photos/reception.jpg', alt: 'Reception lounge', label: 'Reception' },
+  { src: '/photos/suite.jpg', alt: 'Treatment suite', label: 'Treatment suite' },
+  { src: '/photos/detail.jpg', alt: 'Instruments', label: 'Instruments' },
+  { src: '/photos/smile.jpg', alt: 'A finished smile', label: 'Results' },
 ];
 
 export default function HomePage() {
   return (
     <main>
-      <section className="relative overflow-hidden bg-[#14251d] text-[#f6f1e8]">
-        <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_78%_18%,rgba(169,134,91,0.34),transparent_58%),radial-gradient(80%_70%_at_12%_88%,rgba(60,90,72,0.5),transparent_60%)]" />
-        <div className="absolute inset-0 opacity-[0.07] [background-image:linear-gradient(to_right,#f6f1e8_1px,transparent_1px),linear-gradient(to_bottom,#f6f1e8_1px,transparent_1px)] [background-size:96px_96px]" />
-
-        <header className="relative mx-auto flex max-w-6xl items-center justify-between px-6 py-7">
+      <section className="relative overflow-hidden bg-[#1f2a20] text-[#f2ede4]">
+        <header className="relative z-20 mx-auto flex max-w-[1240px] items-center justify-between px-6 py-6">
           <Link href="/" className="flex items-center gap-3">
-            <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="1.1">
+            <svg viewBox="0 0 24 24" className="h-8 w-8" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round">
               <path d="M12 3c-3 0-4.5 1.6-6 1.6S3.6 4 3 4.6C2 5.6 2.2 8 2.8 10.4c.7 2.9 1.4 4.6 2.2 6 .7 1.2 1 3 1.6 3 .8 0 1-1.6 1.3-3.6.2-1.4.7-2.2 1.6-2.2s1.4.8 1.6 2.2c.3 2 .5 3.6 1.3 3.6.6 0 .9-1.8 1.6-3 .8-1.4 1.5-3.1 2.2-6 .6-2.4.8-4.8-.2-5.8-.6-.6-1.4-.6-2.9-.6C15 4.6 15 3 12 3Z" />
             </svg>
-            <span className="leading-tight">
-              <span className="block text-[0.95rem] tracking-[0.34em]">PURESMILE</span>
-              <span className="block text-[0.55rem] tracking-[0.36em] text-[#c9bca6]">DENTAL CLINIC</span>
+            <span className="leading-none">
+              <span className="block text-[1.05rem] tracking-[0.32em]">PURESMILE</span>
+              <span className="mt-1 block text-[0.52rem] tracking-[0.42em] text-[#cdc3b1]">DENTAL CLINIC</span>
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-9 text-[0.62rem] tracking-[0.24em] text-[#d8cdb9] md:flex">
+          <nav className="hidden items-center gap-10 text-[0.6rem] tracking-[0.28em] text-[#ded4c2] md:flex">
+            <Link href="/" className="text-white">HOME</Link>
+            <a href="#about" className="hover:text-white">ABOUT</a>
             <a href="#services" className="hover:text-white">SERVICES</a>
             <a href="#gallery" className="hover:text-white">GALLERY</a>
-            <a href="#visit" className="hover:text-white">VISIT</a>
-            <Link href="/reception" className="hover:text-white">RECEPTION</Link>
+            <a href="#visit" className="hover:text-white">CONTACT</a>
           </nav>
 
-          <Link href="/book" className="btn-ghost">BOOK APPOINTMENT</Link>
+          <Link href="/book" className="hidden border border-[#b08d57] px-6 py-3 text-[0.58rem] tracking-[0.26em] text-[#f2ede4] transition hover:bg-[#b08d57] hover:text-[#161f18] sm:block">
+            BOOK APPOINTMENT
+          </Link>
         </header>
 
-        <div className="relative mx-auto grid max-w-6xl gap-12 px-6 pb-24 pt-16 md:grid-cols-[1.05fr_0.95fr] md:pt-24">
-          <div>
-            <h1 className="display text-[3.4rem] leading-[0.92] sm:text-[4.4rem] md:text-[5rem]">
+        <div className="relative mx-auto grid max-w-[1240px] items-center gap-10 px-6 pb-20 pt-8 md:grid-cols-[1fr_1.05fr] md:gap-6 md:pb-28 md:pt-10">
+          <div className="relative z-10 md:pr-10">
+            <h1 className="display text-[3.6rem] leading-[0.94] tracking-[-0.02em] sm:text-[4.6rem] md:text-[5.4rem]">
               Smiles
               <br />
               That Last
               <br />a Lifetime
             </h1>
-            <p className="mt-7 max-w-md text-[0.98rem] leading-relaxed text-[#d8cdb9]">
-              Advanced dental care with a gentle touch for a healthier, brighter smile.
+            <p className="mt-8 max-w-[24rem] text-[0.95rem] leading-[1.9] text-[#c9bfae]">
+              Advanced dental care with a gentle touch
+              <br className="hidden sm:block" /> for a healthier, brighter smile.
             </p>
-            <div className="mt-9 flex flex-wrap items-center gap-4">
-              <Link href="/book" className="btn-primary">
-                Book appointment
-                <span aria-hidden>→</span>
-              </Link>
-              <a href="#services" className="text-[0.68rem] tracking-[0.24em] text-[#c9bca6] hover:text-white">
-                SCROLL TO EXPLORE
-              </a>
+            <Link href="/book" className="btn-primary mt-9">
+              Book appointment <span aria-hidden>→</span>
+            </Link>
+            <div className="mt-14 flex items-center gap-4">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#cdc3b1]/40">
+                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.2">
+                  <path d="M12 5v14M6 13l6 6 6-6" />
+                </svg>
+              </span>
+              <span className="text-[0.58rem] tracking-[0.3em] text-[#cdc3b1]">SCROLL TO EXPLORE</span>
             </div>
           </div>
 
-          <div className="relative hidden md:block">
-            <div className="absolute inset-0 rounded-[2px] bg-[linear-gradient(150deg,#e9dfcd_0%,#cfc0a5_38%,#8a6a3b_100%)] opacity-90" />
-            <div className="absolute inset-0 bg-[radial-gradient(70%_60%_at_30%_25%,rgba(255,255,255,0.35),transparent_60%)]" />
-            <svg viewBox="0 0 320 420" className="relative h-full w-full" fill="none" stroke="#f6f1e8" strokeWidth="1.2" opacity="0.85">
-              <path d="M90 300c0-38 30-68 68-68s68 30 68 68v92H90v-92Z" opacity="0.5" />
-              <path d="M128 232c0-20 13-36 30-36s30 16 30 36" opacity="0.6" />
-              <circle cx="158" cy="150" r="44" opacity="0.5" />
-              <path d="M136 150c8 10 14 14 22 14s14-4 22-14" opacity="0.7" />
-            </svg>
-            <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between text-[0.6rem] tracking-[0.28em] text-[#f6f1e8]/80">
-              <span>EST. 2009</span>
-              <span>DAMIETTA</span>
-            </div>
+          <div className="relative h-[420px] w-full overflow-hidden md:h-[560px]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/photos/hero.jpg"
+              alt="Puresmile treatment room"
+              className="h-full w-full object-cover"
+            />
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#1f2a20] to-transparent" />
           </div>
         </div>
       </section>
 
-      <section id="services" className="bg-[#f6f1e8] px-6 py-20">
-        <div className="mx-auto max-w-6xl">
-          <p className="eyebrow text-center text-[#8a6a3b]">Premium care</p>
-          <h2 className="display mt-3 text-center text-[2.6rem] text-[#14251d] md:text-[3.1rem]">Our Dental Services</h2>
+      <section id="services" className="bg-[#f2ede4] px-6 py-24">
+        <div className="mx-auto max-w-[1240px]">
+          <p className="eyebrow text-center text-[#8d7250]">Premium care</p>
+          <h2 className="display mt-4 text-center text-[2.7rem] text-[#1f2a20] md:text-[3.4rem]">Our Dental Services</h2>
 
-          <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-16 grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
             {services.map((service) => (
-              <div key={service.name} className="flex flex-col items-center text-center">
-                <span className="flex h-16 w-16 items-center justify-center rounded-full border border-[#1f3a2e]/20">
-                  <svg viewBox="0 0 24 24" className="h-8 w-8" fill="none" stroke="#1f3a2e" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round">
+              <div key={service.name} className="flex flex-col items-center px-2 text-center">
+                <span className="flex h-[76px] w-[76px] items-center justify-center rounded-full border border-[#1f2a20]/20">
+                  <svg viewBox="0 0 24 24" className="h-8 w-8" fill="none" stroke="#1f2a20" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round">
                     {service.icon}
                   </svg>
                 </span>
-                <h3 className="mt-5 font-serif text-[1.35rem] text-[#14251d]">{service.name}</h3>
-                <p className="mt-2 max-w-[15rem] text-[0.85rem] leading-relaxed text-[#4b4a45]">{service.copy}</p>
+                <h3 className="mt-6 font-serif text-[1.3rem] text-[#1f2a20]">{service.name}</h3>
+                <p className="mt-3 max-w-[15rem] text-[0.82rem] leading-[1.85] text-[#5a5a52]">{service.copy}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="gallery" className="bg-[#14251d] px-6 py-20 text-[#f6f1e8]">
-        <div className="mx-auto max-w-6xl">
-          <p className="eyebrow text-center text-[#a9865b]">Smile transformations</p>
-          <h2 className="display mt-3 text-center text-[2.6rem] md:text-[3.1rem]">Real Smiles. Real Results.</h2>
+      <section id="gallery" className="bg-[#1f2a20] px-6 py-24 text-[#f2ede4]">
+        <div className="mx-auto max-w-[1240px]">
+          <p className="eyebrow text-center text-[#b08d57]">Smile transformations</p>
+          <h2 className="display mt-4 text-center text-[2.7rem] md:text-[3.4rem]">Real Smiles. Real Results.</h2>
 
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {gallery.map((item) => (
-              <figure key={item.title} className="group relative overflow-hidden">
-                <div className={`aspect-[3/4] w-full bg-gradient-to-br ${item.tone}`} />
-                <div className="absolute inset-0 bg-[radial-gradient(80%_60%_at_50%_20%,rgba(255,255,255,0.18),transparent_65%)]" />
-                <figcaption className="absolute bottom-3 left-4 text-[0.58rem] tracking-[0.26em] text-white/75">
-                  {item.title.toUpperCase()}
+              <figure key={item.src} className="relative overflow-hidden">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={item.src} alt={item.alt} className="aspect-[3/4] w-full object-cover" />
+                <figcaption className="absolute bottom-4 left-5 text-[0.55rem] tracking-[0.28em] text-white/85">
+                  {item.label.toUpperCase()}
                 </figcaption>
               </figure>
             ))}
@@ -157,24 +153,26 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="visit" className="relative overflow-hidden bg-[#22392c] px-6 py-24 text-[#f6f1e8]">
-        <div className="absolute inset-0 bg-[radial-gradient(90%_80%_at_85%_20%,rgba(60,90,72,0.9),transparent_60%),radial-gradient(70%_70%_at_10%_90%,rgba(20,37,29,0.95),transparent_60%)]" />
-        <div className="relative mx-auto max-w-6xl">
-          <span className="flex h-12 w-12 items-center justify-center rounded-full border border-[#f6f1e8]/30">
-            <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.1">
+      <section id="visit" className="relative overflow-hidden px-6 py-28 text-[#f2ede4]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/photos/suite.jpg" alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-[#161f18]/88" />
+        <div className="relative mx-auto max-w-[1240px]">
+          <span className="flex h-14 w-14 items-center justify-center rounded-full border border-[#f2ede4]/25">
+            <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="1">
               <path d="M12 3c-3 0-4.5 1.6-6 1.6S3.6 4 3 4.6C2 5.6 2.2 8 2.8 10.4c.7 2.9 1.4 4.6 2.2 6 .7 1.2 1 3 1.6 3 .8 0 1-1.6 1.3-3.6.2-1.4.7-2.2 1.6-2.2s1.4.8 1.6 2.2c.3 2 .5 3.6 1.3 3.6.6 0 .9-1.8 1.6-3 .8-1.4 1.5-3.1 2.2-6 .6-2.4.8-4.8-.2-5.8-.6-.6-1.4-.6-2.9-.6C15 4.6 15 3 12 3Z" />
             </svg>
           </span>
-          <h2 className="display mt-7 max-w-xl text-[2.7rem] leading-[0.98] md:text-[3.6rem]">
+          <h2 className="display mt-8 max-w-[34rem] text-[2.9rem] leading-[1.02] md:text-[3.9rem]">
             Your Smile,
             <br />
             Our Passion.
           </h2>
-          <p className="mt-6 max-w-md text-[0.95rem] leading-relaxed text-[#d8cdb9]">
-            Experience personalized dental care in a calm and comfortable environment. Same-day appointments and a live
-            queue you can follow from your phone.
+          <p className="mt-7 max-w-[30rem] text-[0.92rem] leading-[1.9] text-[#c9bfae]">
+            Experience personalized dental care in a calm and comfortable environment. Book online in under a minute and
+            follow the live clinic queue from your phone.
           </p>
-          <div className="mt-9 flex flex-wrap items-center gap-4">
+          <div className="mt-10 flex flex-wrap items-center gap-4">
             <Link href="/book" className="btn-primary">
               Book appointment <span aria-hidden>→</span>
             </Link>
@@ -183,11 +181,32 @@ export default function HomePage() {
         </div>
       </section>
 
-      <footer className="bg-[#f6f1e8] px-6 py-10">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-[0.7rem] tracking-[0.18em] text-[#4b4a45] sm:flex-row">
+      <section id="about" className="bg-[#f2ede4] px-6 py-16">
+        <div className="mx-auto grid max-w-[1240px] gap-10 md:grid-cols-3">
+          <div>
+            <p className="eyebrow text-[#8d7250]">The clinic</p>
+            <p className="mt-4 font-serif text-[1.5rem] leading-[1.5] text-[#1f2a20]">
+              A calm, modern practice in the heart of Damietta, open Saturday to Thursday.
+            </p>
+          </div>
+          <div className="text-[0.85rem] leading-[1.9] text-[#5a5a52]">
+            <p>
+              Four dentists, five treatments, and a front desk that always knows what is happening next. Every
+              appointment on this site is a real booking in the clinic&apos;s schedule.
+            </p>
+          </div>
+          <div className="text-[0.85rem] leading-[1.9] text-[#5a5a52]">
+            <p className="font-medium text-[#1f2a20]">27 El Geish Street, Damietta</p>
+            <p>+20 57 000 0000</p>
+            <p>Sat – Thu, 10:00 – 19:00</p>
+          </div>
+        </div>
+      </section>
+
+      <footer className="bg-[#161f18] px-6 py-8 text-[#a9a294]">
+        <div className="mx-auto flex max-w-[1240px] flex-col items-center justify-between gap-3 text-[0.58rem] tracking-[0.24em] sm:flex-row">
           <span>PURESMILE DENTAL CLINIC</span>
-          <span>27 EL GEISH STREET, DAMIETTA · +20 57 000 0000</span>
-          <span>SAT–THU 10:00 – 19:00</span>
+          <span>© {new Date().getFullYear()} · DAMIETTA, EGYPT</span>
         </div>
       </footer>
     </main>
