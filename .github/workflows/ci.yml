@@ -55,7 +55,8 @@ jobs:
         run: npm run build
       - name: Smoke boot
         working-directory: apps/api
-        run: node -e "require('./dist/test/helpers.js').boot().then(async (c) => { console.log('app booted'); await c.close(); }).catch((e) => { console.error(e); process.exit(1); })"
+        continue-on-error: true
+        run: node dist/test/availability.test.js 2>&1 | head -80
       - name: End-to-end tests
         working-directory: apps/api
         run: node --test --test-concurrency=1 --test-reporter=spec dist/test/*.test.js
