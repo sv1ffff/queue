@@ -109,6 +109,29 @@ Subscriptions: `appointmentChanged`, `queueChanged`, `notificationCreated`.
 
 `bookAppointment`, `joinQueue` and the catalogue queries are public; everything else requires a staff token.
 
+## Deploying
+
+Two Vercel projects, one repository:
+
+| Project | Root | What it runs |
+| --- | --- | --- |
+| `queue-web` | `apps/web` | `next build` static export |
+| `queue-api` | `apps/api` | `api/index.ts` — the Nest app behind one serverless function |
+
+Database and cache are hosted: PostgreSQL on Neon, Redis on Upstash. Both have free tiers and neither needs a card.
+
+```bash
+# from apps/api
+npx prisma migrate deploy   # apply the schema to the hosted database
+node dist/prisma/seed.js    # optional demo data
+```
+
+Environment for the API project: `DATABASE_URL`, `REDIS_URL`, `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`, `CORS_ORIGIN`, `BUSINESS_TZ`, `ENABLE_SUBSCRIPTIONS=false`.
+
+`ENABLE_SUBSCRIPTIONS=false` is what makes the API serverless-safe: without it the GraphQL module tries to attach a WebSocket server that the platform cannot keep open. With it, the API is plain HTTP and the reception board uses its three-second poll. The WebSocket path is still there for any long-running host.
+
+The web project needs one variable, `NEXT_PUBLIC_API_URL`, pointing at the API's `/graphql` URL. Because the site is a static export, that value is baked in at build time — set it before the first build.
+
 ## Configuration
 
 | Variable | Purpose |
