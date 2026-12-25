@@ -1,0 +1,108 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-cream: #f6f1e8;
+  --color-sand: #e9dfcd;
+  --color-bone: #fbf8f2;
+  --color-forest: #1f3a2e;
+  --color-forest-deep: #14251d;
+  --color-moss: #3c5a48;
+  --color-brass: #a9865b;
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bone);
+  color: var(--color-forest-deep);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.display {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 0.95;
+}
+
+.eyebrow {
+  font-size: 0.68rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.hairline {
+  height: 1px;
+  background: color-mix(in srgb, var(--color-forest) 14%, transparent);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--color-brass);
+  color: #1b1409;
+  padding: 0.95rem 1.6rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.btn-primary:hover {
+  background: #bb9668;
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border: 1px solid color-mix(in srgb, var(--color-cream) 45%, transparent);
+  color: var(--color-cream);
+  padding: 0.8rem 1.4rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: border-color 180ms ease, background 180ms ease;
+}
+
+.btn-ghost:hover {
+  border-color: var(--color-cream);
+  background: color-mix(in srgb, var(--color-cream) 10%, transparent);
+}
+
+.card {
+  background: #fffdf9;
+  border: 1px solid color-mix(in srgb, var(--color-forest) 10%, transparent);
+}
+
+.slot {
+  border: 1px solid color-mix(in srgb, var(--color-forest) 16%, transparent);
+  padding: 0.6rem 0.2rem;
+  font-size: 0.85rem;
+  transition: all 150ms ease;
+  cursor: pointer;
+}
+
+.slot:hover:not(:disabled) {
+  border-color: var(--color-forest);
+  background: color-mix(in srgb, var(--color-forest) 6%, transparent);
+}
+
+.slot-selected {
+  background: var(--color-forest);
+  border-color: var(--color-forest);
+  color: var(--color-cream);
+}
+
+.slot:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
