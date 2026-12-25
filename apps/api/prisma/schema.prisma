@@ -1,0 +1,192 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  OWNER
+  STAFF
+}
+
+enum AppointmentStatus {
+  BOOKED
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+}
+
+enum QueueStatus {
+  WAITING
+  CALLED
+  IN_SERVICE
+  DONE
+  CANCELLED
+}
+
+enum ExceptionKind {
+  TIME_OFF
+  EXTRA_HOURS
+}
+
+enum NotificationType {
+  APPOINTMENT_CREATED
+  APPOINTMENT_CANCELLED
+  APPOINTMENT_COMPLETED
+  QUEUE_JOINED
+  QUEUE_CALLED
+  QUEUE_STARTED
+  QUEUE_DONE
+}
+
+model User {
+  id               String   @id @default(uuid())
+  email            String   @unique
+  name             String
+  passwordHash     String
+  role             Role     @default(STAFF)
+  refreshTokenHash String?
+  createdAt        DateTime @default(now())
+}
+
+model Provider {
+  id           String                @id @default(uuid())
+  name         String
+  title        String
+  bio          String?
+  color        String                @default("#4f46e5")
+  active       Boolean               @default(true)
+  createdAt    DateTime              @default(now())
+  services     ProviderService[]
+  availability AvailabilityRule[]
+  exceptions   AvailabilityException[]
+  appointments Appointment[]
+  queueEntries QueueEntry[]
+
+  @@index([active])
+}
+
+model Service {
+  id          String            @id @default(uuid())
+  name        String
+  description String?
+  durationMin Int
+  bufferMin   Int               @default(0)
+  priceCents  Int
+  active      Boolean           @default(true)
+  createdAt   DateTime          @default(now())
+  providers   ProviderService[]
+  appointments Appointment[]
+  queueEntries QueueEntry[]
+
+  @@index([active])
+}
+
+model ProviderService {
+  providerId String
+  serviceId  String
+  provider   Provider @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  service    Service  @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+
+  @@id([providerId, serviceId])
+}
+
+/// Weekly working hours. weekday: 0 = Sunday ... 6 = Saturday.
+/// Minutes are counted from midnight in the business timezone.
+model AvailabilityRule {
+  id         String   @id @default(uuid())
+  providerId String
+  weekday    Int
+  startMin   Int
+  endMin     Int
+  provider   Provider @relation(fields: [providerId], references: [id], onDelete: Cascade)
+
+  @@unique([providerId, weekday, startMin, endMin])
+  @@index([providerId, weekday])
+}
+
+/// Per-date override of the weekly rules: a full or partial day off, or extra hours.
+model AvailabilityException {
+  id         String        @id @default(uuid())
+  providerId String
+  date       DateTime      @db.Date
+  kind       ExceptionKind
+  startMin   Int?
+  endMin     Int?
+  note       String?
+  provider   Provider      @relation(fields: [providerId], references: [id], onDelete: Cascade)
+
+  @@index([providerId, date])
+}
+
+model Customer {
+  id           String       @id @default(uuid())
+  name         String
+  phone        String       @unique
+  email        String?
+  notes        String?
+  createdAt    DateTime     @default(now())
+  appointments Appointment[]
+  queueEntries QueueEntry[]
+}
+
+model Appointment {
+  id             String            @id @default(uuid())
+  providerId     String
+  serviceId      String
+  customerId     String
+  startsAt       DateTime
+  endsAt         DateTime
+  status         AppointmentStatus @default(BOOKED)
+  priceCents     Int
+  notes          String?
+  idempotencyKey String?           @unique
+  createdById    String?
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+  completedAt    DateTime?
+  provider       Provider          @relation(fields: [providerId], references: [id])
+  service        Service           @relation(fields: [serviceId], references: [id])
+  customer       Customer          @relation(fields: [customerId], references: [id])
+
+  @@index([providerId, startsAt])
+  @@index([startsAt, status])
+  @@index([status])
+}
+
+model QueueEntry {
+  id               String      @id @default(uuid())
+  customerId       String
+  serviceId        String
+  providerId       String?
+  status           QueueStatus @default(WAITING)
+  position         Int
+  joinedAt         DateTime    @default(now())
+  calledAt         DateTime?
+  startedAt        DateTime?
+  completedAt      DateTime?
+  estimatedWaitMin Int?
+  customer         Customer    @relation(fields: [customerId], references: [id])
+  service          Service     @relation(fields: [serviceId], references: [id])
+  provider         Provider?   @relation(fields: [providerId], references: [id])
+
+  @@index([status, joinedAt])
+  @@index([joinedAt])
+}
+
+model Notification {
+  id           String           @id @default(uuid())
+  type         NotificationType
+  title        String
+  body         String
+  appointmentId String?
+  queueEntryId String?
+  createdAt    DateTime         @default(now())
+  readAt       DateTime?
+
+  @@index([createdAt])
+  @@index([readAt])
+}
