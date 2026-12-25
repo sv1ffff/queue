@@ -9,7 +9,7 @@
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate deploy",
     "seed": "node dist/prisma/seed.js",
-    "test:e2e": "npm run build && node --test --test-concurrency=1 dist/test/"
+    "test:e2e": "npm run build && node --test --test-concurrency=1 dist/test/*.test.js"
   },
   "dependencies": {
     "@apollo/server": "^5.0.0",

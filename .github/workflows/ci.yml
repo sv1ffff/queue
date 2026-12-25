@@ -52,7 +52,7 @@ jobs:
         run: npm run build
       - name: End-to-end tests
         working-directory: apps/api
-        run: node --test --test-concurrency=1 dist/test/
+        run: node --test --test-concurrency=1 dist/test/*.test.js
 
   web:
     name: Web build
