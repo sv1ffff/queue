@@ -1,0 +1,37 @@
+name: Database
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: What to run against the production database
+        required: true
+        default: migrate
+        type: choice
+        options: [migrate, seed]
+
+jobs:
+  database:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      SEED_PASSWORD: ${{ secrets.SEED_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        working-directory: apps/api
+        run: npm install --no-audit --no-fund
+      - name: Apply migrations
+        if: inputs.action == 'migrate'
+        working-directory: apps/api
+        run: npx prisma migrate deploy
+      - name: Seed demo data
+        if: inputs.action == 'seed'
+        working-directory: apps/api
+        run: |
+          npx prisma generate
+          npm run build
+          node dist/prisma/seed.js
