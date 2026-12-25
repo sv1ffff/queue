@@ -147,6 +147,7 @@ export default function HomePage() {
               <figure key={item.src} className="relative overflow-hidden">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={item.src} alt={item.alt} className="aspect-[3/4] w-full object-cover" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#101710]/85 to-transparent" />
                 <figcaption className="absolute bottom-4 left-5 text-[0.55rem] tracking-[0.28em] text-white/85">
                   {item.label.toUpperCase()}
                 </figcaption>
@@ -159,7 +160,7 @@ export default function HomePage() {
       <section id="visit" className="relative overflow-hidden px-6 py-28 text-[#f2ede4]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/photos/suite.jpg" alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-[#161f18]/88" />
+        <div className="absolute inset-0 bg-[#161f18]/82" />
         <div className="relative mx-auto max-w-[1240px]">
           <span className="flex h-14 w-14 items-center justify-center rounded-full border border-[#f2ede4]/25">
             <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="1">
