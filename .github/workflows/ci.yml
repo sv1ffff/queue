@@ -53,6 +53,9 @@ jobs:
       - name: Build
         working-directory: apps/api
         run: npm run build
+      - name: Smoke boot
+        working-directory: apps/api
+        run: node -e "require('./dist/test/helpers.js').boot().then(async (c) => { console.log('app booted'); await c.close(); }).catch((e) => { console.error(e); process.exit(1); })"
       - name: End-to-end tests
         working-directory: apps/api
         run: node --test --test-concurrency=1 --test-reporter=spec dist/test/*.test.js

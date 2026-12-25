@@ -16,9 +16,9 @@ export function setToken(token: string | null) {
   else window.localStorage.removeItem('queue.token');
 }
 
-let client: ApolloClient<unknown> | null = null;
+let client: ApolloClient<any> | null = null;
 
-export function getApolloClient(): ApolloClient<unknown> {
+export function getApolloClient(): ApolloClient<any> {
   if (client) return client;
 
   const httpLink = new HttpLink({
