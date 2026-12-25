@@ -5,7 +5,7 @@ import { QueueService } from './queue.service';
 import { QueueEntryModel, QueueEvent, QueueSnapshot } from '../graphql/models';
 import { JoinQueueInput } from '../graphql/inputs';
 import { GqlAuthGuard } from '../auth/gql-auth.guard';
-import { PUB_SUB } from '../redis/pub-sub.constants';
+import { PUB_SUB } from '../redis/tokens';
 
 @Resolver(() => QueueEntryModel)
 export class QueueResolver {

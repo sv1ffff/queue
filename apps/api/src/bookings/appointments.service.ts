@@ -6,7 +6,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { AvailabilityService } from '../availability/availability.service';
 import { NotificationsService } from '../notifications/notifications.service';
 import { RedisLockService } from '../redis/redis-lock.service';
-import { PUB_SUB } from '../redis/pub-sub.constants';
+import { PUB_SUB } from '../redis/tokens';
 import { BookAppointmentInput, CustomerInput } from '../graphql/inputs';
 
 const appointmentInclude = {

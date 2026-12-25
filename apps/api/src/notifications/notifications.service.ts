@@ -2,7 +2,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import { NotificationType } from '@prisma/client';
 import { PubSubEngine } from 'graphql-subscriptions';
 import { PrismaService } from '../prisma/prisma.service';
-import { PUB_SUB } from '../redis/pub-sub.constants';
+import { PUB_SUB } from '../redis/tokens';
 
 interface NotifyInput {
   type: NotificationType;

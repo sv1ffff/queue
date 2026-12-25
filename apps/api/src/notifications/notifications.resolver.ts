@@ -3,7 +3,7 @@ import { Inject, UseGuards } from '@nestjs/common';
 import { PubSubEngine } from 'graphql-subscriptions';
 import { NotificationsService } from './notifications.service';
 import { NotificationModel } from '../graphql/models';
-import { PUB_SUB } from '../redis/pub-sub.constants';
+import { PUB_SUB } from '../redis/tokens';
 import { GqlAuthGuard } from '../auth/gql-auth.guard';
 
 @Resolver(() => NotificationModel)

@@ -5,7 +5,7 @@ import { AppointmentsService } from './appointments.service';
 import { AppointmentEvent, AppointmentModel, DayStats } from '../graphql/models';
 import { BookAppointmentInput } from '../graphql/inputs';
 import { GqlAuthGuard } from '../auth/gql-auth.guard';
-import { PUB_SUB } from '../redis/pub-sub.constants';
+import { PUB_SUB } from '../redis/tokens';
 
 @Resolver(() => AppointmentModel)
 export class AppointmentsResolver {

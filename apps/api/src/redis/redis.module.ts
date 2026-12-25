@@ -1,11 +1,9 @@
 import { Global, Module } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import Redis from 'ioredis';
-import { PUB_SUB } from './pub-sub.constants';
+import { PUB_SUB, REDIS_CLIENT } from './tokens';
 import { RedisPubSub } from './redis-pubsub';
 import { RedisLockService } from './redis-lock.service';
-
-export const REDIS_CLIENT = 'REDIS_CLIENT';
 
 @Global()
 @Module({

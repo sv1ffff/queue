@@ -53,11 +53,6 @@ jobs:
       - name: Build
         working-directory: apps/api
         run: npm run build
-      - name: Diagnose
-        working-directory: apps/api
-        continue-on-error: true
-        run: |
-          timeout 40 node dist/src/main.js 2>&1 | head -60 || true
       - name: End-to-end tests
         working-directory: apps/api
         run: node --test --test-concurrency=1 --test-reporter=spec dist/test/*.test.js

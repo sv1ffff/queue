@@ -5,7 +5,7 @@ import { PubSubEngine } from 'graphql-subscriptions';
 import { PrismaService } from '../prisma/prisma.service';
 import { AvailabilityService } from '../availability/availability.service';
 import { NotificationsService } from '../notifications/notifications.service';
-import { PUB_SUB } from '../redis/pub-sub.constants';
+import { PUB_SUB } from '../redis/tokens';
 import { JoinQueueInput } from '../graphql/inputs';
 
 const entryInclude = { customer: true, service: true, provider: true } satisfies Prisma.QueueEntryInclude;
