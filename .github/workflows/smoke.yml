@@ -1,0 +1,44 @@
+name: Smoke (hosted database)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    services:
+      redis:
+        image: redis:7-alpine
+        ports: ['6379:6379']
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      REDIS_URL: redis://localhost:6379
+      JWT_ACCESS_SECRET: smoke-access-secret
+      JWT_REFRESH_SECRET: smoke-refresh-secret
+      BUSINESS_TZ: Africa/Cairo
+      ENABLE_SUBSCRIPTIONS: 'false'
+      PORT: '4010'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        working-directory: apps/api
+        run: npm install --no-audit --no-fund
+      - name: Build
+        working-directory: apps/api
+        run: npx prisma generate && npm run build
+      - name: Start API
+        working-directory: apps/api
+        run: |
+          node dist/src/main.js &
+          echo "started"
+      - name: Exercise the public API
+        working-directory: apps/api
+        run: node scripts/smoke.mjs
