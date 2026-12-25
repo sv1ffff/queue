@@ -24,7 +24,7 @@ export interface TestContext {
 }
 
 export async function boot(): Promise<TestContext> {
-  const app = await NestFactory.create(AppModule, { logger: false });
+  const app = await NestFactory.create(AppModule, { logger: ['error', 'warn'] });
   await app.listen(0);
   const url = await app.getUrl();
   const baseUrl = url.replace('[::1]', '127.0.0.1');
