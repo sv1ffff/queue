@@ -39,7 +39,11 @@ export async function boot(): Promise<TestContext> {
       },
       body: JSON.stringify({ query, variables }),
     });
-    return response.json();
+    const body = await response.json();
+    if (!body.data && body.errors) {
+      console.error('GraphQL error:', JSON.stringify(body.errors, null, 2));
+    }
+    return body;
   };
 
   const login = async (email: string, password: string) => {
