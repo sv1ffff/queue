@@ -9,7 +9,7 @@
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate deploy",
     "seed": "node dist/prisma/seed.js",
-    "test:e2e": "npm run build && node --test --test-concurrency=1 dist/test/*.test.js",
+    "test:e2e": "npm run build && node --test --test-concurrency=1 --test-timeout=90000 dist/test/*.test.js",
     "postinstall": "prisma generate"
   },
   "dependencies": {
