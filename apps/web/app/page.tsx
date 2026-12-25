@@ -76,39 +76,42 @@ export default function HomePage() {
           </Link>
         </header>
 
-        <div className="relative mx-auto grid max-w-[1240px] items-center gap-10 px-6 pb-20 pt-8 md:grid-cols-[1fr_1.05fr] md:gap-6 md:pb-28 md:pt-10">
-          <div className="relative z-10 md:pr-10">
-            <h1 className="display text-[3.6rem] leading-[0.94] tracking-[-0.02em] sm:text-[4.6rem] md:text-[5.4rem]">
-              Smiles
-              <br />
-              That Last
-              <br />a Lifetime
-            </h1>
-            <p className="mt-8 max-w-[24rem] text-[0.95rem] leading-[1.9] text-[#c9bfae]">
-              Advanced dental care with a gentle touch
-              <br className="hidden sm:block" /> for a healthier, brighter smile.
-            </p>
-            <Link href="/book" className="btn-primary mt-9">
-              Book appointment <span aria-hidden>→</span>
-            </Link>
-            <div className="mt-14 flex items-center gap-4">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#cdc3b1]/40">
-                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.2">
-                  <path d="M12 5v14M6 13l6 6 6-6" />
-                </svg>
-              </span>
-              <span className="text-[0.58rem] tracking-[0.3em] text-[#cdc3b1]">SCROLL TO EXPLORE</span>
+        <div className="relative">
+          <div className="absolute inset-y-0 right-0 hidden w-[50%] md:block">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/photos/hero.jpg" alt="Puresmile treatment room" className="h-full w-full object-cover" />
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-40 bg-gradient-to-r from-[#1f2a20] via-[#1f2a20]/60 to-transparent" />
+          </div>
+
+          <div className="relative mx-auto max-w-[1240px] px-6 pb-20 pt-6 md:pb-32 md:pt-14">
+            <div className="md:max-w-[46%]">
+              <h1 className="display text-[3.4rem] leading-[0.94] tracking-[-0.02em] sm:text-[4.4rem] md:text-[5.2rem]">
+                Smiles
+                <br />
+                That Last
+                <br />a Lifetime
+              </h1>
+              <p className="mt-8 max-w-[24rem] text-[0.95rem] leading-[1.9] text-[#c9bfae]">
+                Advanced dental care with a gentle touch
+                <br className="hidden sm:block" /> for a healthier, brighter smile.
+              </p>
+              <Link href="/book" className="btn-primary mt-9">
+                Book appointment <span aria-hidden>→</span>
+              </Link>
+              <div className="mt-16 flex items-center gap-4">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#cdc3b1]/40">
+                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.2">
+                    <path d="M12 5v14M6 13l6 6 6-6" />
+                  </svg>
+                </span>
+                <span className="text-[0.58rem] tracking-[0.3em] text-[#cdc3b1]">SCROLL TO EXPLORE</span>
+              </div>
             </div>
           </div>
 
-          <div className="relative h-[420px] w-full overflow-hidden md:h-[560px]">
+          <div className="relative h-[320px] w-full overflow-hidden md:hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/photos/hero.jpg"
-              alt="Puresmile treatment room"
-              className="h-full w-full object-cover"
-            />
-            <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#1f2a20] to-transparent" />
+            <img src="/photos/hero.jpg" alt="Puresmile treatment room" className="h-full w-full object-cover" />
           </div>
         </div>
       </section>
