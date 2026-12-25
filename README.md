@@ -46,7 +46,7 @@ Retries are safe: an appointment may carry an `idempotencyKey` with a unique ind
 
 `QueueService.averageServiceMin()` averages completed visits (start → complete) over the last 30 days for that service and falls back to the service duration when there is no history. A walk-in's estimate is the time left for the customer currently in the chair plus one average per person ahead. Positions are re-flowed in a transaction whenever someone finishes.
 
-### Realtime
+### Realtime, and the polling fallback
 
 `RedisPubSub` implements the `PubSubEngine` interface on top of Redis `PUBLISH`/`SUBSCRIBE`, so subscriptions work across API instances. Every booking, cancellation and queue change publishes an event; the reception board subscribes over `graphql-ws` and re-renders from the snapshot in the payload.
 

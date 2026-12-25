@@ -91,7 +91,7 @@ export default function ReceptionBoard() {
 }
 
 function Dashboard({ client, live, onLiveChange }: { client: any; live: boolean; onLiveChange: (value: boolean) => void }) {
-  const { data, refetch } = useQuery<{ queueSnapshot: Snapshot }>(QUEUE_SNAPSHOT, { client, pollInterval: 0 });
+  const { data, refetch } = useQuery<{ queueSnapshot: Snapshot }>(QUEUE_SNAPSHOT, { client, pollInterval: 3000 });
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
   const [callNext] = useMutation(CALL_NEXT, { client, onCompleted: () => refetch() });
   const [startEntry] = useMutation(START_ENTRY, { client, onCompleted: () => refetch() });
