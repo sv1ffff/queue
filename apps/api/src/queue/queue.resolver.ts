@@ -1,4 +1,4 @@
-import { Args, Mutation, Query, Resolver, Subscription } from '@nestjs/graphql';
+import { Args, ID, Mutation, Query, Resolver, Subscription } from '@nestjs/graphql';
 import { Inject, UseGuards } from '@nestjs/common';
 import { PubSubEngine } from 'graphql-subscriptions';
 import { QueueService } from './queue.service';
@@ -28,19 +28,19 @@ export class QueueResolver {
 
   @Mutation(() => QueueEntryModel)
   @UseGuards(GqlAuthGuard)
-  callNext(@Args('providerId', { nullable: true }) providerId?: string) {
+  callNext(@Args('providerId', { type: () => ID, nullable: true }) providerId?: string) {
     return this.queue.callNext(providerId);
   }
 
   @Mutation(() => QueueEntryModel)
   @UseGuards(GqlAuthGuard)
-  startQueueEntry(@Args('id') id: string) {
+  startQueueEntry(@Args('id', { type: () => ID }) id: string) {
     return this.queue.start(id);
   }
 
   @Mutation(() => QueueEntryModel)
   @UseGuards(GqlAuthGuard)
-  completeQueueEntry(@Args('id') id: string) {
+  completeQueueEntry(@Args('id', { type: () => ID }) id: string) {
     return this.queue.complete(id);
   }
 

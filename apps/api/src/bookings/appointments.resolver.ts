@@ -1,4 +1,4 @@
-import { Args, Mutation, Query, Resolver, Subscription } from '@nestjs/graphql';
+import { Args, ID, Mutation, Query, Resolver, Subscription } from '@nestjs/graphql';
 import { Inject, UseGuards } from '@nestjs/common';
 import { PubSubEngine } from 'graphql-subscriptions';
 import { AppointmentsService } from './appointments.service';
@@ -34,13 +34,13 @@ export class AppointmentsResolver {
 
   @Mutation(() => AppointmentModel)
   @UseGuards(GqlAuthGuard)
-  cancelAppointment(@Args('id') id: string, @Args('reason', { nullable: true }) reason?: string) {
+  cancelAppointment(@Args('id', { type: () => ID }) id: string, @Args('reason', { nullable: true }) reason?: string) {
     return this.appointmentsService.cancel(id, reason);
   }
 
   @Mutation(() => AppointmentModel)
   @UseGuards(GqlAuthGuard)
-  completeAppointment(@Args('id') id: string) {
+  completeAppointment(@Args('id', { type: () => ID }) id: string) {
     return this.appointmentsService.complete(id);
   }
 

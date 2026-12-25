@@ -1,4 +1,4 @@
-import { Args, Query, Resolver } from '@nestjs/graphql';
+import { Args, ID, Query, Resolver } from '@nestjs/graphql';
 import { AvailabilityService } from './availability.service';
 import { SlotModel } from '../graphql/models';
 
@@ -8,8 +8,8 @@ export class AvailabilityResolver {
 
   @Query(() => [SlotModel])
   availableSlots(
-    @Args('providerId') providerId: string,
-    @Args('serviceId') serviceId: string,
+    @Args('providerId', { type: () => ID }) providerId: string,
+    @Args('serviceId', { type: () => ID }) serviceId: string,
     @Args('date') date: string,
   ) {
     return this.availability.slots(providerId, serviceId, date);
