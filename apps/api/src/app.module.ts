@@ -2,7 +2,6 @@ import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { GraphQLModule } from '@nestjs/graphql';
 import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
-import { join } from 'node:path';
 import { PrismaModule } from './prisma/prisma.module';
 import { RedisModule } from './redis/redis.module';
 import { AuthModule } from './auth/auth.module';
@@ -21,13 +20,13 @@ import { HealthController } from './health/health.controller';
       driver: ApolloDriver,
       inject: [ConfigService],
       useFactory: () => ({
-        autoSchemaFile: join(process.cwd(), 'schema.gql'),
+        // In-memory schema: serverless filesystems are read-only, and the file
+        // is only a development convenience anyway.
+        autoSchemaFile: true,
         sortSchema: true,
         playground: true,
         introspection: true,
-        subscriptions: {
-          'graphql-ws': true,
-        },
+        subscriptions: process.env.ENABLE_SUBSCRIPTIONS === 'false' ? false : { 'graphql-ws': true },
         context: ({ req, extra }: any) => ({ req, extra }),
       }),
     }),
